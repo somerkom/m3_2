@@ -43,3 +43,30 @@ def delete_task(id):
     cursor.execute(queries.delete_tasks, (id,))
     conn.commit()
     conn.close()
+
+def get_all_tasks():
+    conn = sqlite3.connect(config.db_path)
+    cursor = conn.cursor()
+
+    cursor.execute(queries.read_tasks)
+    result = cursor.fetchall()
+    conn.close()
+    return result
+
+def get_tasks_by_filters(filter):
+    conn = sqlite3.connect(config.db_path)
+    cursor = conn.cursor()
+
+    cursor.execute(queries.read_tasks_by_completed, (filter,))
+    result = cursor.fetchall()
+    conn.close()
+    return result
+
+def delete_completed():
+    conn = sqlite3.connect(config.db_path)
+    cursor = conn.cursor()
+
+    cursor.execute(queries.delete_completed_tasks)
+
+    conn.commit()
+    conn.close()
